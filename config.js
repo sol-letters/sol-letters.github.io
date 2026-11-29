@@ -60,7 +60,7 @@ const CONFIG = {
     { id:"butterfly", name:"فراشة", price:0, w:231, h:195 },
     { id:"palm", name:"نخلة", price:0, w:191, h:240 },
   ],
-  walls: ["#f1ece6","#e7dfd3","#f5e4e3","#e2ebef","#e5ebdf","#2b2829"],
+  walls: ["#ffffff","#e2ebef","#fdf3c7","#f5e4e3","#e5ebdf","#2b2829"],
   addons: [
     { id:"tape",  label:"لاصق جداري", note:"تعلّقينها بدون مسامير", price:6 },
     { id:"gift",  label:"تغليف هدية + كرت", note:"نكتب إهداءك على الكرت", price:10 },
