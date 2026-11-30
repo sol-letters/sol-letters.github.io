@@ -762,7 +762,7 @@ function draw(animate){
   });
   if(!U.length){ minY=FS*.1; maxY=FS; }
   // shapes after the name
-  const sh=(maxY-minY)*.9; // الأشكال بنفس حجم الحروف في المعاينة
+  const sh=(maxY-minY); // الأشكال بنفس حجم الحروف في المعاينة
   if(U.length && S.length) x+=FS*.12-gap;
   S.forEach((o,k)=>{
     const i=SH+k, c=CONFIG.shapes.find(z=>z.id===o.id)||{w:1,h:1};
