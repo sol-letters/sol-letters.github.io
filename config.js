@@ -18,8 +18,8 @@ const CONFIG = {
     { id:"15", cm:15, pricePerLetter:30 },
   ],
   textures: [
-    { id:"smooth", label:"ناعم" },
-    { id:"knit",   label:"مخيوط" },
+    { id:"smooth", label:"ناعم", img:"assets/tex-smooth.jpg" },
+    { id:"knit",   label:"مخيوط", img:"assets/tex-knit.jpg" },
   ],
   colors: [
     { name:"أبيض",       hex:"#f6f6f3" },

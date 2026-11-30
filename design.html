@@ -133,6 +133,13 @@
   .shp .cnt{position:absolute;top:6px;inset-inline-end:6px;min-width:20px;height:20px;border-radius:10px;background:var(--ink);color:#fff;font-size:11px;font-weight:800;display:none;place-items:center;padding:0 5px}
   .shp .rm{position:absolute;top:6px;inset-inline-start:6px;width:22px;height:22px;border-radius:50%;border:0;background:#fff;box-shadow:0 0 0 1.5px var(--line) inset;font-size:15px;font-weight:800;line-height:1;display:none;place-items:center;padding:0;color:var(--ink)}
   .shp.on .cnt,.shp.on .rm{display:grid}
+  .texs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+  .tex{border:0;background:transparent;padding:0;font:inherit;color:var(--ink);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tex .ph{display:block;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1.5px var(--line) inset;transition:box-shadow .15s}
+  .tex .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .tex b{display:block;margin-top:6px;font-size:14px;font-weight:700;color:var(--muted)}
+  .tex.on .ph{box-shadow:0 0 0 2.5px var(--ink)}
+  .tex.on b{color:var(--ink);font-weight:800}
   .shp-hint{font-size:12px;color:var(--muted);margin-top:6px}
   .myshp{margin-top:14px;display:flex;flex-direction:column;gap:8px}
   .myshp:empty{display:none}
@@ -399,7 +406,7 @@
 
   <div class="sec">
     <div class="sec-h"><h2>الملمس</h2><small id="texScope"></small></div>
-    <div class="pills" id="textures"></div>
+    <div class="texs" id="textures"></div>
   </div>
 
   <div class="sec">
@@ -472,7 +479,7 @@
   </div>
 </div>
 
-<script src="config.js?v=col3"></script>
+<script src="config.js?v=tex4"></script>
 <script>
 /* always open at the top of the page, even from a link with #design or after a reload */
 if("scrollRestoration" in history) history.scrollRestoration="manual";
@@ -578,8 +585,8 @@ CONFIG.sizes.forEach(s=>{
   b.onclick=()=>{ state.size=s.id; render(); }; $("sizes").appendChild(b);
 });
 CONFIG.textures.forEach(t=>{
-  const b=document.createElement("button"); b.className="pill"; b.dataset.id=t.id;
-  b.innerHTML=`${t.label}${t.isNew?'<span class="new">جديد</span>':''}`;
+  const b=document.createElement("button"); b.className="tex"; b.dataset.id=t.id; b.setAttribute("aria-label",t.label);
+  b.innerHTML=`<span class="ph">${t.img?`<img src="${t.img}" alt="" loading="lazy">`:""}</span><b>${t.label}</b>${t.isNew?'<span class="new">جديد</span>':''}`;
   b.onclick=()=>apply({tex:t.id}); $("textures").appendChild(b);
 });
 CONFIG.colors.forEach(c=>{
@@ -812,7 +819,7 @@ function render(animate){
 
   const cs=one?styleOf(state.sel):state.def;
   document.querySelectorAll("#sizes .pill").forEach(b=>b.classList.toggle("on",b.dataset.id===state.size));
-  document.querySelectorAll("#textures .pill").forEach(b=>b.classList.toggle("on",b.dataset.id===cs.tex));
+  document.querySelectorAll("#textures .tex").forEach(b=>b.classList.toggle("on",b.dataset.id===cs.tex));
   const origShape = one && state.sel>=SH && !(state.shapes[state.sel-SH]||{}).color;
   document.querySelectorAll(".sw").forEach(b=>b.classList.toggle("on",!origShape && b.dataset.hex===cs.color));
   document.querySelectorAll(".wall:not(.any)").forEach(b=>b.classList.toggle("on",b.dataset.hex===state.wall));
