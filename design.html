@@ -165,6 +165,7 @@
   .add{flex:1;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:900;font-size:17px;padding:16px}
   .add:disabled{opacity:.3}
 
+  .colnote{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted);background:var(--card);border-radius:12px;padding:8px 12px;box-shadow:0 0 0 1px var(--line) inset}
   .modal{position:fixed;inset:0;background:rgba(20,45,70,.45);display:none;align-items:flex-end;justify-content:center;z-index:20;padding:12px}
   .modal.show{display:flex}
   .sheet{background:var(--card);border-radius:26px;max-width:460px;width:100%;padding:22px;animation:up .25s ease;max-height:88vh;overflow:auto}
@@ -405,6 +406,7 @@
   <div class="sec">
     <div class="sec-h"><h2>اللون</h2><small id="colName"></small></div>
     <div class="swatches" id="colors"></div>
+    <p class="colnote">🎨 الألوان في الموقع توضيحية، وممكن يكون فيه اختلاف بسيط عن لون الحرف الحقيقي حسب الشاشة والإضاءة.</p>
   </div>
 
   <button class="surprise" id="surprise">🎲 فاجئيني بتنسيق ألوان</button>
@@ -469,6 +471,7 @@
     <h3>تصميمك جاهز 🎉</h3>
     <div style="color:var(--muted);font-size:14px">هذا ملخص طلبك، أرسليه لنا على واتساب ونرسل لك رابط الدفع:</div>
     <pre id="orderText"></pre>
+    <p class="colnote">🎨 الألوان في الموقع توضيحية، وممكن يكون فيه اختلاف بسيط عن لون الحرف الحقيقي حسب الشاشة والإضاءة.</p>
     <div class="btns">
       <button id="closeBtn">رجوع للتصميم</button>
       <a class="pri go wa" id="goBtn" href="#" target="_blank" rel="noopener">
@@ -869,7 +872,7 @@ function orderText(){
   add.forEach(a=>L.push(`• ${a.label}: ${toAr(a.price)} ${cur}`));
   L.push(`• التوصيل (${so.label}): ${free?"مجاني":(ship?toAr(ship)+" "+cur:"بدون")}`);
   L.push(`الإجمالي: ${toAr(total)} ${cur}`);
-  L.push(``,...C);
+  L.push(``,...C,``,`ملاحظة: أعرف إن الألوان في الموقع توضيحية، وممكن يكون فيه اختلاف بسيط عن اللون الحقيقي.`);
   return L.join("\n");
 }
 function validate(){
