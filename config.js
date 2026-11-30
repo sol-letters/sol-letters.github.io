@@ -63,6 +63,5 @@ const CONFIG = {
   walls: ["#ffffff","#e2ebef","#fdf3c7","#f5e4e3","#e5ebdf","#2b2829"],
   addons: [
     { id:"tape",  label:"لاصق جداري", note:"تعلّقينها بدون مسامير", price:6 },
-    { id:"gift",  label:"تغليف هدية + كرت", note:"نكتب إهداءك على الكرت", price:10 },
   ],
 };
