@@ -864,7 +864,7 @@ function orderText(){
     } else C.push(`الاستلام: من أقرب خزنة ريد بوكس`);
   }
   if(v("cNote")) C.push(`ملاحظات: ${v("cNote")}`);
-  const L=[`السلام عليكم، أبي أطلب حروف اسم ✨`,``,`🔤 الاسم على الحروف: ${state.name.trim()}`,`الارتفاع: ${toAr(sz.cm)} سم`,`عدد الحروف: ${toAr(n)}`,``,`${isRTL()?"الكلمات":"الحروف"}:`];
+  const L=[`السلام عليكم، أبي أطلب حروف اسم ✨`,``,`🔤 الاسم على الحروف: ${state.name.trim()}`,`الارتفاع: ${toAr(sz.cm)} سم`,`عدد الحروف: ${toAr(n)}`,`عدد الأشكال: ${toAr(state.shapes.length)}`,``,`${isRTL()?"الكلمات":"الحروف"}:`];
   U.forEach((u,i)=>{ if(u===" ") return; const st=styleOf(i); L.push(`• ${u}: ${colorName(st.color)} - ${texName(st.tex)}`); });
   if(state.shapes.length){ L.push(``,`الأشكال:`); state.shapes.forEach(o=>L.push(`• ${shapeName(o.id)} (${toAr(shapeSize(o).cm)} سم): ${o.color?colorName(o.color):"لونه الأصلي"}`)); }
   L.push(``,`السعر:`,`• ${toAr(n)} حروف × ${toAr(sz.pricePerLetter)} ${cur} = ${toAr(n*sz.pricePerLetter)} ${cur}`);
