@@ -393,7 +393,7 @@
   <div class="sec">
     <div class="sec-h"><h2>أشكال مع الاسم</h2><small id="shpNote">اختياري</small></div>
     <div class="shapes" id="shapes"></div>
-    <div class="shp-hint">اضغطي على الشكل لإضافته، وبعدها اختاري مقاسه من تحت</div>
+    <div class="shp-hint">اضغطي على الشكل لإضافته. كل الأشكال مقاسها ١٢ سم</div>
     <div class="myshp" id="myShapes"></div>
   </div>
 
@@ -496,7 +496,8 @@ const state={
 const units=()=>{ const t=state.name.trim(); return !t?[]:(AR.test(t)?t.split(/\s+/):[...t]); };
 const isRTL=()=>AR.test(state.name);
 const SH=1000; // shape units start at this index
-const shapeSize=o=>CONFIG.sizes.find(s=>s.id===o.size)||CONFIG.sizes.find(s=>s.id===state.size)||CONFIG.sizes[0];
+const SHAPE_SIZE="12"; // كل الأشكال مقاس واحد
+const shapeSize=o=>CONFIG.sizes.find(s=>s.id===SHAPE_SIZE)||CONFIG.sizes[0];
 const styleOf=i=>{ if(i>=SH){ const {id,...st}=state.shapes[i-SH]||{}; return {...state.def,...st}; } return { ...state.def, ...(state.per[i]||{}) }; };
 const shapeName=id=>CONFIG.shapes.find(x=>x.id===id)?.name||"";
 const unitLabel=i=> i>=SH ? shapeName(state.shapes[i-SH]?.id) : units()[i];
@@ -606,7 +607,7 @@ CONFIG.shapes.forEach(sh=>{
   const c=document.createElement("div"); c.className="shp"; c.dataset.id=sh.id;
   c.setAttribute("role","button"); c.tabIndex=0; c.setAttribute("aria-label",`إضافة ${sh.name}`);
   c.innerHTML=`<button class="rm" aria-label="إزالة ${sh.name}">−</button><span class="cnt">٠</span><img src="assets/shapes/${sh.id}.png" alt="" loading="lazy"><b>${sh.name}</b>${shpSamePrice?"":`<small>+${toAr(sh.price)} ${cur}</small>`}`;
-  const add=()=>{ state.shapes.push({id:sh.id,size:state.size}); render(SH+state.shapes.length-1); };
+  const add=()=>{ state.shapes.push({id:sh.id,size:SHAPE_SIZE}); render(SH+state.shapes.length-1); };
   c.onclick=add;
   c.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); add(); } };
   c.querySelector(".rm").onclick=e=>{ e.stopPropagation(); for(let k=state.shapes.length-1;k>=0;k--){ if(state.shapes[k].id===sh.id){ state.shapes.splice(k,1); if(state.sel>=SH) state.sel=-1; break; } } render(); };
@@ -761,11 +762,11 @@ function draw(animate){
   });
   if(!U.length){ minY=FS*.1; maxY=FS; }
   // shapes after the name
-  const sh=(maxY-minY)*.5;
+  const sh=(maxY-minY)*.9; // الأشكال بنفس حجم الحروف في المعاينة
   if(U.length && S.length) x+=FS*.12-gap;
   S.forEach((o,k)=>{
     const i=SH+k, c=CONFIG.shapes.find(z=>z.id===o.id)||{w:1,h:1};
-    const hh=sh*shapeSize(o).cm/(CONFIG.sizes.find(s=>s.id===state.size)||CONFIG.sizes[0]).cm, ww=hh*c.w/c.h;
+    const hh=sh, ww=hh*c.w/c.h;
     const im=document.createElementNS(NS,"image");
     im.setAttribute("href",`assets/shapes/${o.id}.png`);
     im.setAttribute("x",x); im.setAttribute("y",maxY-hh); im.setAttribute("width",ww); im.setAttribute("height",hh);
@@ -805,8 +806,8 @@ function render(animate){
   $("tagSize").textContent=`${toAr(sz.cm)} سم`;
   $("tagCount").textContent=`${toAr(n)} ${n===1?"حرف":"حروف"}`;
   $("count").textContent=`${toAr([...state.name].length)} / ${toAr(CONFIG.maxLetters)}`;
-  $("shpNote").textContent=`اختياري · ${CONFIG.sizes.map(s=>toAr(s.pricePerLetter)).join(" / ")} ${cur} حسب المقاس`;
-  $("myShapes").innerHTML=state.shapes.map((o,k)=>`<div class="row"><img src="assets/shapes/${o.id}.png" alt=""><b>${shapeName(o.id)}</b><div class="szs">${CONFIG.sizes.map(s=>`<button data-k="${k}" data-s="${s.id}" class="${shapeSize(o).id===s.id?"on":""}">${toAr(s.cm)} سم<small>${toAr(s.pricePerLetter)} ${cur}</small></button>`).join("")}</div><button class="del" data-del="${k}" aria-label="حذف ${shapeName(o.id)}">×</button></div>`).join("");
+  $("shpNote").textContent=`اختياري · مقاس الشكل ${toAr(shapeSize().cm)} سم · ${toAr(shapeSize().pricePerLetter)} ${cur}`;
+  $("myShapes").innerHTML=state.shapes.map((o,k)=>`<div class="row"><img src="assets/shapes/${o.id}.png" alt=""><b>${shapeName(o.id)}</b><div class="szs"><button class="on" disabled>${toAr(shapeSize(o).cm)} سم<small>${toAr(shapeSize(o).pricePerLetter)} ${cur}</small></button></div><button class="del" data-del="${k}" aria-label="حذف ${shapeName(o.id)}">×</button></div>`).join("");
   $("from").textContent=`يبدأ من ${toAr(Math.min(...CONFIG.sizes.map(s=>s.pricePerLetter)))} ${cur} للحرف · ${toAr(sz.pricePerLetter)} ${cur} للحرف بمقاس ${toAr(sz.cm)} سم`;
 
   const cs=one?styleOf(state.sel):state.def;
