@@ -498,7 +498,7 @@ const cur=CONFIG.currency, FS=200;
 
 const state={
   name:"", size:"10", wall:"#ffffff", sel:-1, cart:0,
-  def:{ tex:"smooth", color:"#f5e05a" }, per:[], addons:new Set(), ship:CONFIG.shipping[0].id, shapes:[],
+  def:{ tex:"smooth", color:"#d8bf94" }, per:[], addons:new Set(), ship:CONFIG.shipping[0].id, shapes:[],
 };
 const units=()=>{ const t=state.name.trim(); return !t?[]:(AR.test(t)?t.split(/\s+/):[...t]); };
 const isRTL=()=>AR.test(state.name);
