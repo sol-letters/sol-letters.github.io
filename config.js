@@ -19,7 +19,7 @@ const CONFIG = {
   ],
   textures: [
     { id:"smooth", label:"ناعم", img:"assets/tex-smooth.jpg" },
-    { id:"knit",   label:"مخيوط", img:"assets/tex-knit.jpg?v=2" },
+    { id:"knit",   label:"مخيوط", img:"assets/tex-knit.jpg?v=3" },
   ],
   colors: [
     { name:"أبيض",       hex:"#f6f6f3" },
