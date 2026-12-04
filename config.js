@@ -59,6 +59,11 @@ const CONFIG = {
     { id:"bow", name:"فيونكة", price:0, w:231, h:151 },
     { id:"butterfly", name:"فراشة", price:0, w:231, h:195 },
     { id:"palm", name:"نخلة", price:0, w:191, h:240 },
+    { id:"star", name:"نجمة", price:0, w:240, h:196 },
+    { id:"moon", name:"كوكب", price:0, w:237, h:240 },
+    { id:"crescent", name:"هلال", price:0, w:223, h:240 },
+    { id:"ufo", name:"صحن فضائي", price:0, w:240, h:174 },
+    { id:"astronaut", name:"خوذة فضاء", price:0, w:240, h:218 },
   ],
   walls: ["#ffffff","#e2ebef","#fdf3c7","#f5e4e3","#e5ebdf","#2b2829"],
   addons: [
