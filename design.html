@@ -616,7 +616,7 @@ const shpSamePrice=true;
 CONFIG.shapes.forEach(sh=>{
   const c=document.createElement("div"); c.className="shp"; c.dataset.id=sh.id;
   c.setAttribute("role","button"); c.tabIndex=0; c.setAttribute("aria-label",`إضافة ${sh.name}`);
-  c.innerHTML=`<button class="rm" aria-label="إزالة ${sh.name}">−</button><span class="cnt">٠</span><img src="assets/shapes/${sh.id}.png" alt="" loading="lazy"><b>${sh.name}</b>${shpSamePrice?"":`<small>+${toAr(sh.price)} ${cur}</small>`}`;
+  c.innerHTML=`<button class="rm" aria-label="إزالة ${sh.name}">−</button><span class="cnt">٠</span><img src="assets/shapes/${sh.id}.png?v=2" alt="" loading="lazy"><b>${sh.name}</b>${shpSamePrice?"":`<small>+${toAr(sh.price)} ${cur}</small>`}`;
   const add=()=>{ state.shapes.push({id:sh.id,size:SHAPE_SIZE}); render(SH+state.shapes.length-1); };
   c.onclick=add;
   c.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); add(); } };
@@ -778,7 +778,7 @@ function draw(animate){
     const i=SH+k, c=CONFIG.shapes.find(z=>z.id===o.id)||{w:1,h:1};
     const hh=sh, ww=hh*c.w/c.h;
     const im=document.createElementNS(NS,"image");
-    im.setAttribute("href",`assets/shapes/${o.id}.png`);
+    im.setAttribute("href",`assets/shapes/${o.id}.png?v=2`);
     im.setAttribute("x",x); im.setAttribute("y",maxY-hh); im.setAttribute("width",ww); im.setAttribute("height",hh);
     const own=state.shapes[k]&&state.shapes[k].color, sel=state.sel===i;
     im.setAttribute("filter", own ? tint(o.id,own) : "url(#flat)");
@@ -817,7 +817,7 @@ function render(animate){
   $("tagCount").textContent=`${toAr(n)} ${n===1?"حرف":"حروف"}`;
   $("count").textContent=`${toAr([...state.name].length)} / ${toAr(CONFIG.maxLetters)}`;
   $("shpNote").textContent=`اختياري · مقاس الشكل ${toAr(shapeSize().cm)} سم · ${toAr(shapeSize().pricePerLetter)} ${cur}`;
-  $("myShapes").innerHTML=state.shapes.map((o,k)=>`<div class="row"><img src="assets/shapes/${o.id}.png" alt=""><b>${shapeName(o.id)}</b><div class="szs"><button class="on" disabled>${toAr(shapeSize(o).cm)} سم<small>${toAr(shapeSize(o).pricePerLetter)} ${cur}</small></button></div><button class="del" data-del="${k}" aria-label="حذف ${shapeName(o.id)}">×</button></div>`).join("");
+  $("myShapes").innerHTML=state.shapes.map((o,k)=>`<div class="row"><img src="assets/shapes/${o.id}.png?v=2" alt=""><b>${shapeName(o.id)}</b><div class="szs"><button class="on" disabled>${toAr(shapeSize(o).cm)} سم<small>${toAr(shapeSize(o).pricePerLetter)} ${cur}</small></button></div><button class="del" data-del="${k}" aria-label="حذف ${shapeName(o.id)}">×</button></div>`).join("");
   $("from").textContent=`يبدأ من ${toAr(Math.min(...CONFIG.sizes.map(s=>s.pricePerLetter)))} ${cur} للحرف · ${toAr(sz.pricePerLetter)} ${cur} للحرف بمقاس ${toAr(sz.cm)} سم`;
 
   const cs=one?styleOf(state.sel):state.def;
